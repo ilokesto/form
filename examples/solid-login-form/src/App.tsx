@@ -58,9 +58,7 @@ export default function App() {
   ]);
   const state = useFormState();
 
-  const onSubmit = handleSubmit(
-    (values) => window.alert(JSON.stringify(values, null, 2)),
-  );
+  const onSubmit = handleSubmit(() => undefined);
 
   return (
     <main class="page-shell">
@@ -68,33 +66,27 @@ export default function App() {
         <p class="eyebrow">Solid + Vite + TypeScript</p>
         <h1 id="example-title">Login form example</h1>
         <p class="description">
-          Email and password fields with field-local Standard Schema validation.
-          Uses <code>useRegister</code>, <code>useFormState</code>, and
-          <code>handleSubmit</code> from the Solid adapter.
+          Try sample credentials. Each field validates when you leave it or submit.
         </p>
 
         <form class="form-grid" onSubmit={onSubmit}>
           <label>
             Email
-            <input {...email} value={toInputValue(email.value)} placeholder="ada@example.com" />
+            <input {...email} autocomplete="username" value={toInputValue(email.value)} placeholder="ada@example.com" />
           </label>
 
           <label>
             Password
-            <input {...password} value={toInputValue(password.value)} placeholder="At least 6 characters" />
+            <input {...password} autocomplete="current-password" value={toInputValue(password.value)} placeholder="At least 6 characters" />
           </label>
 
-          <button type="submit" disabled={!state.isDirty || !state.isValid}>
+          <p role="status">{Object.values(state.errors).flat().map(error => error.message).join('. ')}</p>
+          <button type="submit" disabled={state.isSubmitting}>
             Log in
           </button>
         </form>
 
-        <pre>{JSON.stringify({
-          values: form.getValues(),
-          isDirty: state.isDirty,
-          isValid: state.isValid,
-          submitCount: state.submitCount,
-        }, null, 2)}</pre>
+        <p role="status">{state.isSubmitSuccessful && 'Demo submission successful.'}</p>
       </section>
     </main>
   );

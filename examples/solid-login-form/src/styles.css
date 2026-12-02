@@ -95,11 +95,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-pre {
-  margin: 24px 0 0;
-  overflow: auto;
-  border-radius: 16px;
-  padding: 16px;
-  color: #dce7ff;
-  background: #172033;
+[role="status"]:empty {
+  display: none;
 }

@@ -80,10 +80,8 @@ input:focus-visible {
   outline: 3px solid rgb(79 124 255 / 20%);
 }
 
-.field-hint {
-  color: #7a87a0;
-  font-size: 0.82rem;
-  font-weight: 400;
+details {
+  margin-top: 20px;
 }
 
 .field-errors {
