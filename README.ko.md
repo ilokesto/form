@@ -70,7 +70,7 @@ DOM을 import하지 않습니다. 어댑터 소유자가 해제될 때 구독도
 <details>
 <summary>개발</summary>
 
-Node 24.22.1과 pnpm 10.17.1을 사용하고 저장소 루트에서 실행하세요.
+Node 24.22.1과 `package.json`에 고정된 pnpm 버전을 사용하고 저장소 루트에서 실행하세요.
 
 ```sh
 pnpm install --frozen-lockfile

@@ -45,9 +45,7 @@
   const { register, useFormState, handleSubmit } = useForm(form);
   const state = useFormState();
 
-  const onSubmit = handleSubmit(
-    (values) => window.alert(JSON.stringify(values, null, 2)),
-  );
+  const onSubmit = handleSubmit(() => undefined);
 </script>
 
 <main class="page-shell">
@@ -55,28 +53,27 @@
     <p class="eyebrow">Svelte 5 + Vite + TypeScript</p>
     <h1 id="example-title">Login form example</h1>
     <p class="description">
-      Email and password fields with field-local Standard Schema validation.
-      Uses the <code>register</code> action, <code>useFormState</code> readable store,
-      and <code>handleSubmit</code> from the Svelte adapter.
+      Try sample credentials. Each field validates when you leave it or submit.
     </p>
 
     <form class="form-grid" onsubmit={onSubmit}>
       <label>
         Email
-        <input use:register={{ name: 'email', schema: emailSchema }} placeholder="ada@example.com" />
+        <input autocomplete="username" use:register={{ name: 'email', schema: emailSchema }} placeholder="ada@example.com" />
       </label>
 
       <label>
         Password
-        <input use:register={{ name: 'password', type: 'password', schema: passwordSchema }} placeholder="At least 6 characters" />
+        <input autocomplete="current-password" use:register={{ name: 'password', type: 'password', schema: passwordSchema }} placeholder="At least 6 characters" />
       </label>
 
-      <button type="submit" disabled={!$state.isDirty || !$state.isValid}>
+      <p role="status">{Object.values($state.errors).flat().map(error => error.message).join('. ')}</p>
+      <button type="submit" disabled={$state.isSubmitting}>
         Log in
       </button>
     </form>
 
-    <pre>{JSON.stringify({ values: form.getValues(), isDirty: $state.isDirty, isValid: $state.isValid, submitCount: $state.submitCount }, null, 2)}</pre>
+    <p role="status">{$state.isSubmitSuccessful ? 'Demo submission successful.' : ''}</p>
   </section>
 </main>
 
@@ -161,12 +158,7 @@
     cursor: not-allowed;
   }
 
-  pre {
-    margin: 24px 0 0;
-    overflow: auto;
-    border-radius: 16px;
-    padding: 16px;
-    color: #dce7ff;
-    background: #172033;
+  [role="status"]:empty {
+    display: none;
   }
 </style>

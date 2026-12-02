@@ -70,7 +70,7 @@ of framework and DOM imports. Dispose adapter subscriptions when their owner unm
 <details>
 <summary>Development</summary>
 
-Use Node 24.22.1 and pnpm 10.17.1. Run these commands from this repository root:
+Use Node 24.22.1 and the pnpm version pinned in `package.json`. Run these commands from this repository root:
 
 ```sh
 pnpm install --frozen-lockfile

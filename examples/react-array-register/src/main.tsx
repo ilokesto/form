@@ -1,6 +1,5 @@
 import { useForm } from '@ilokesto/form/react';
-import { StrictMode } from 'react';
-import { useState } from 'react';
+import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -57,9 +56,7 @@ function ArrayUseRegisterExample() {
         <p className="eyebrow">React + Vite + TypeScript</p>
         <h1 id="example-title">Array useRegister example</h1>
         <p className="description">
-          One options tuple is passed to <code>useRegister</code>, and the returned tuple is
-          destructured into field props. Load query data through the reactive <code>values</code>
-          option while preserving dirty user edits.
+          Edit a field, then load the query result. Edited fields keep their values.
         </p>
 
         <div className="toolbar" aria-label="Form actions">
@@ -69,16 +66,6 @@ function ArrayUseRegisterExample() {
           <button type="button" onClick={() => form.setValue('marketingSource', 'landing-page', { source: 'user' })}>
             Set extension field
           </button>
-          <span className="status-pill">isDirty: {String(state.isDirty)}</span>
-          <span className="status-pill">submitCount: {state.submitCount}</span>
-        </div>
-
-        <div className="field-state-panel" aria-label="Typed useFieldState values">
-          <strong>useFieldState</strong>
-          <span>Email value: {emailValue || '(empty)'}</span>
-          <span>Newsletter checked: {String(newsletterValue)}</span>
-          <span>Profile role: {profileRoleValue}</span>
-          <span>Unknown extension dirty: {String(extensionState.dirty)}</span>
         </div>
 
         <form
@@ -107,7 +94,17 @@ function ArrayUseRegisterExample() {
           </button>
         </form>
 
-        <pre aria-label="Current form values">{JSON.stringify({ values: form.getValues(), state: { isDirty: state.isDirty, dirtyFields: state.dirtyFields, touchedFields: state.touchedFields, submitCount: state.submitCount } }, null, 2)}</pre>
+        <details>
+          <summary>Inspect field and form state</summary>
+          <div className="field-state-panel">
+            <strong>useFieldState</strong>
+            <span>Email value: {emailValue || '(empty)'}</span>
+            <span>Newsletter checked: {String(newsletterValue)}</span>
+            <span>Profile role: {profileRoleValue}</span>
+            <span>Unknown extension dirty: {String(extensionState.dirty)}</span>
+          </div>
+          <pre aria-label="Current form values">{JSON.stringify({ values: form.getValues(), state: { isDirty: state.isDirty, dirtyFields: state.dirtyFields, touchedFields: state.touchedFields, submitCount: state.submitCount } }, null, 2)}</pre>
+        </details>
       </section>
     </main>
   );

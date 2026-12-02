@@ -1,6 +1,6 @@
 # React validation flow example
 
-This Vite + React + TypeScript example demonstrates sync and async validation with `validateOn: ['change', 'blur', 'submit']`.
+This Vite + React + TypeScript example demonstrates async validation with `validateOn: ['change', 'blur', 'submit']`.
 
 ## What it demonstrates
 

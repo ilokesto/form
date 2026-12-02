@@ -1,4 +1,3 @@
-import { CreateForm } from '@ilokesto/form';
 import { useForm } from '@ilokesto/form/react';
 import { useState } from 'react';
 import './styles.css';
@@ -64,10 +63,7 @@ function ValidationFlowExample() {
         <p className="eyebrow">React + Vite + TypeScript</p>
         <h1 id="example-title">Validation flow example</h1>
         <p className="description">
-          Demonstrates <code>validateOn: ['change', 'blur', 'submit']</code> with async
-          Standard Schema validators. Each field validates on every keystroke (change),
-          blur, and submit. The async schemas simulate server-side checks with a
-          {DELAY_MS}ms delay.
+          Change a field, leave it, or submit the form to run a simulated {DELAY_MS}ms validation.
         </p>
 
         <form
@@ -79,7 +75,6 @@ function ValidationFlowExample() {
           <label>
             Username
             <input {...username.props} placeholder="e.g. ada" />
-            <span className="field-hint">Validates on change, blur, and submit</span>
             {username.errors.length > 0 && (
               <ul className="field-errors">
                 {username.errors.map((e) => (
@@ -92,7 +87,6 @@ function ValidationFlowExample() {
           <label>
             Email
             <input {...email.props} placeholder="ada@example.com" />
-            <span className="field-hint">Validates on change, blur, and submit</span>
             {email.errors.length > 0 && (
               <ul className="field-errors">
                 {email.errors.map((e) => (
@@ -108,7 +102,7 @@ function ValidationFlowExample() {
             <span className="status-pill">submitCount: {state.submitCount}</span>
           </div>
 
-          <button type="submit" disabled={!state.isDirty}>
+          <button type="submit" disabled={state.isSubmitting}>
             Submit
           </button>
         </form>
@@ -123,14 +117,17 @@ function ValidationFlowExample() {
           </div>
         )}
 
-        <pre>{JSON.stringify({
+        <details>
+          <summary>Inspect form state</summary>
+          <pre>{JSON.stringify({
           values: { username: username.value, email: email.value },
           isDirty: state.isDirty,
           isValid: state.isValid,
           submitCount: state.submitCount,
           dirtyFields: state.dirtyFields,
           touchedFields: state.touchedFields,
-        }, null, 2)}</pre>
+          }, null, 2)}</pre>
+        </details>
       </section>
     </main>
   );

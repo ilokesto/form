@@ -61,3 +61,14 @@ test('initialize records defaultValues and default submit state', () => {
   expect(state.isSubmitted).toBe(false);
   expect(state.isSubmitSuccessful).toBe(false);
 });
+
+test('initialize preserves a class instance with enumerable properties as a leaf', () => {
+  class Amount {
+    cents = 125;
+  }
+  const amount = new Amount();
+
+  const state = FormStateInitializer.initialize({ amount });
+
+  expect(state.fields[FormPath.pathToKey(['amount'])]?.value).toBe(amount);
+});
