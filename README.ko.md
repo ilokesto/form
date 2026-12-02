@@ -78,7 +78,7 @@ pnpm typecheck
 pnpm test
 ```
 
-`typecheck`는 라이브러리 코드를 검사합니다. `test`는 한 번 빌드한 뒤 `test:unit`, `test:tooling`, `test:pack`, 다섯 예제의 빌드·타입 검사를 실행합니다. 런타임 테스트는 `tests/unit`, fixture·setup은 `tests/fixtures`, Node 도구 테스트는 `tests/tooling`에 있습니다. `test:pack`을 단독 실행할 때는 먼저 `pnpm build`를 실행하세요.
+`typecheck`는 라이브러리 코드를 검사합니다. `test`는 한 번 빌드한 뒤 `test:unit`, `test:tooling`, `test:pack`, 다섯 예제의 빌드·타입 검사를 실행합니다. 런타임 테스트는 `tests/unit`, fixture·setup은 `tests/fixtures`, Node 도구 테스트는 `tests/tooling`에 있습니다. `test:tooling` 또는 `test:pack`을 단독 실행할 때는 먼저 `pnpm build`를 실행하세요.
 
 공개 런타임 API 문서는 [JSDOC.md](./JSDOC.md)의 영문 계약을 따릅니다. `pnpm lint:jsdoc`의 의미 기반 검사는 `test:tooling`에도 포함됩니다. 소비자에게 제공하는 선언 문서 변경에는 patch Changeset을 추가하세요.
 
