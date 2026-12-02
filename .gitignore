@@ -40,6 +40,7 @@ yarn-error.log*
 node_modules/
 dist/
 .sisyphus/
+.omo/
 OWNERSHIP.json
 artifacts/
 .qa/
