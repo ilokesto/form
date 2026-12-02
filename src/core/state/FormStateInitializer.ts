@@ -53,7 +53,9 @@ export class FormStateInitializer {
    * @returns plain object이면 true.
    */
   private static isTraversableObject(value: unknown): value is Record<string, unknown> {
-    return Object.prototype.toString.call(value) === '[object Object]';
+    if (value === null || typeof value !== 'object') return false;
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === null || Object.getPrototypeOf(prototype) === null;
   }
 
   /**
