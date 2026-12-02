@@ -13,7 +13,7 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
+import { parseAllDocuments } from 'yaml';
 
 const packageDirectory = fileURLToPath(new URL('../..', import.meta.url));
 const sourceManifest = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'));
@@ -188,7 +188,12 @@ void vueOptions;
     'Store escaped the isolated consumer');
   const storeManifest = JSON.parse(readFileSync(path.join(physicalStore, 'package.json'), 'utf8'));
   assert.equal(storeManifest.version, storeRange);
-  const lock = parse(readFileSync(path.join(consumerDirectory, 'pnpm-lock.yaml'), 'utf8'));
+  const documents = parseAllDocuments(readFileSync(path.join(consumerDirectory, 'pnpm-lock.yaml'), 'utf8'));
+  for (const document of documents) assert.deepEqual(document.errors, []);
+  const projectLocks = documents.map(document => document.toJS())
+    .filter(lock => lock.importers?.['.']?.dependencies);
+  assert.equal(projectLocks.length, 1, 'Expected exactly one project dependency lockfile document');
+  const [lock] = projectLocks;
   assert.deepEqual(Object.keys(lock.importers), ['.'], 'Consumer joined another workspace');
   const registryResolution = lock.packages[`@ilokesto/store@${storeRange}`]?.resolution;
   assert.match(registryResolution?.integrity ?? '', /^sha512-/, 'Store lacks registry integrity');
