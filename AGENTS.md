@@ -1,5 +1,8 @@
 # @ilokesto/form
 
+Run `pnpm check` for the CI quality gate (typecheck, then the full test suite).
+Use `pnpm test:watch` for unit-test development.
+
 This repository owns the Form library and its five private examples.
 
 ## Development
