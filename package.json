@@ -7,18 +7,20 @@
   "type": "module",
   "scripts": {
     "build": "tsup",
-    "test:pack": "node tests/tooling/verify-package.mjs",
     "typecheck": "tsc --noEmit",
+    "check": "pnpm typecheck && pnpm test",
+    "lint:jsdoc": "node scripts/check-jsdoc.mjs",
     "test": "pnpm build && pnpm test:unit && pnpm test:tooling && pnpm test:pack && pnpm examples:build && pnpm examples:typecheck",
     "test:unit": "vitest run tests/unit --maxWorkers=2",
-    "lint:jsdoc": "node scripts/check-jsdoc.mjs",
+    "test:watch": "vitest watch tests/unit --maxWorkers=2",
     "test:tooling": "pnpm lint:jsdoc && node --test --test-concurrency=1 tests/tooling/*.test.mjs",
+    "test:pack": "node tests/tooling/verify-package.mjs",
+    "examples:build": "pnpm --workspace-concurrency=1 -r --filter './examples/*' run build",
+    "examples:typecheck": "pnpm --workspace-concurrency=1 -r --filter './examples/*' run typecheck",
     "release:verify": "node scripts/release-verify.mjs",
     "changeset": "changeset",
     "changeset:status": "changeset status",
-    "version-packages": "changeset version && pnpm install --lockfile-only",
-    "examples:build": "pnpm --workspace-concurrency=1 -r --filter './examples/*' run build",
-    "examples:typecheck": "pnpm --workspace-concurrency=1 -r --filter './examples/*' run typecheck"
+    "version-packages": "changeset version && pnpm install --lockfile-only"
   },
   "repository": {
     "type": "git",
