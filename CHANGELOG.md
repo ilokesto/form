@@ -1,5 +1,11 @@
 # @ilokesto/form
 
+## 2.1.0
+
+### Minor Changes
+
+- 775370e: Migrate the internal form state container to Store v3 while preserving the public form API and immutable snapshot updates.
+
 ## 2.0.4
 
 ### Patch Changes
