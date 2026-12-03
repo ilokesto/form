@@ -1,4 +1,4 @@
-import { createStore, type StoreApi } from '@ilokesto/store';
+import { Store } from '@ilokesto/store';
 import { produce } from 'immer';
 
 import { FieldStateFactory } from './FieldStateFactory';
@@ -17,7 +17,7 @@ import type { FieldPath, FieldPathInput, FieldState, FormError, FormState, PathK
  * ```
  */
 export class FormStateStore<TValues> {
-  private readonly store: StoreApi<FormState<TValues>>;
+  private readonly store: Store<FormState<TValues>>;
 
   /**
    * @description Create a store by normalizing the supplied default values.
@@ -28,7 +28,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public constructor(defaultValues: TValues) {
-    this.store = createStore<FormState<TValues>>(FormStateInitializer.initialize(defaultValues));
+    this.store = new Store<FormState<TValues>>(FormStateInitializer.initialize(defaultValues));
   }
 
   /**
@@ -156,7 +156,7 @@ export class FormStateStore<TValues> {
     const fieldKey = FormPath.pathToKey(fieldPath);
     const defaultValue = ValueHelper.getValueAtPath(this.store.getState().defaultValues, fieldPath);
 
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         const previousField = draft.fields[fieldKey] ?? FieldStateFactory.createDefault();
 
@@ -183,7 +183,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public touchField(fieldKey: PathKey): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         const previousField = draft.fields[fieldKey] ?? FieldStateFactory.createDefault();
 
@@ -204,7 +204,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public focusField(fieldKey: PathKey): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         const previousField = draft.fields[fieldKey] ?? FieldStateFactory.createDefault();
 
@@ -225,7 +225,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public unfocusField(fieldKey: PathKey): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         const previousField = draft.fields[fieldKey] ?? FieldStateFactory.createDefault();
 
@@ -247,7 +247,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public setErrorsByKey(fieldKey: PathKey, errors: readonly FormError[]): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         const previousField = draft.fields[fieldKey] ?? FieldStateFactory.createDefault();
 
@@ -268,7 +268,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public clearErrors(fieldKeys?: readonly PathKey[]): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         const keys = fieldKeys && fieldKeys.length > 0 ? fieldKeys : Object.keys(draft.fields);
 
@@ -302,7 +302,7 @@ export class FormStateStore<TValues> {
     const nextDefaultValues = values ?? previousState.defaultValues;
     const initializedState = FormStateInitializer.initialize(nextDefaultValues);
 
-    this.store.setState(
+    this.store.set(
       produce(initializedState, draft => {
         Object.entries(draft.fields).forEach(([fieldKey, nextField]) => {
           const previousField = previousState.fields[fieldKey];
@@ -347,7 +347,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public beginSubmit(): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         draft.submitCount += 1;
         draft.isSubmitting = true;
@@ -365,7 +365,7 @@ export class FormStateStore<TValues> {
    * ```
    */
   public completeSubmit(successful: boolean): void {
-    this.store.setState(prevState =>
+    this.store.update(prevState =>
       produce(prevState, draft => {
         draft.isSubmitting = false;
         draft.isSubmitted = true;
@@ -383,6 +383,6 @@ export class FormStateStore<TValues> {
    * ```
    */
   public replaceState(updater: (previousState: FormState<TValues>) => FormState<TValues>): void {
-    this.store.setState(updater);
+    this.store.update(updater);
   }
 }

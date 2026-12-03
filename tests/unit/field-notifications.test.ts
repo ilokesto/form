@@ -33,3 +33,20 @@ test('setValue: user write -> subscribers receive the value and metadata synchro
   expect(observed).toEqual([{ value: 'edited', dirty: true, modified: true }]);
   unsubscribe();
 });
+
+test('reset: subscribers receive the replacement snapshot synchronously and can unsubscribe', () => {
+  const form = new CreateForm({ defaultValues: { email: '' } });
+  form.setValue('email', 'edited', { source: 'user' });
+  const observed: unknown[] = [];
+  const unsubscribe = form.subscribe(() => {
+    const field = form.getFieldState('email');
+    observed.push({ value: field.value, dirty: field.dirty, modified: field.modified });
+  });
+
+  form.reset({ email: 'reset' });
+  expect(observed).toEqual([{ value: 'reset', dirty: false, modified: false }]);
+
+  unsubscribe();
+  form.setValue('email', 'later');
+  expect(observed).toHaveLength(1);
+});
