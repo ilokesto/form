@@ -67,7 +67,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ilokesto/store": "2.0.1",
+    "@ilokesto/store": "3.0.0",
     "immer": "11.1.8"
   },
   "devDependencies": {
